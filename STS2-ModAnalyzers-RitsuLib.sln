@@ -1,0 +1,22 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModAnalyzers", "ModAnalyzers\ModAnalyzers\ModAnalyzers.csproj", "{6E9F1B5A-0E2A-4F5C-9F84-3D5C6E1A7E11}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModAnalyzers.Sample", "ModAnalyzers\ModAnalyzers.Sample\ModAnalyzers.Sample.csproj", "{8B3D7F44-1C60-4FAE-B7E8-2C93DB8A0D12}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6E9F1B5A-0E2A-4F5C-9F84-3D5C6E1A7E11}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6E9F1B5A-0E2A-4F5C-9F84-3D5C6E1A7E11}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6E9F1B5A-0E2A-4F5C-9F84-3D5C6E1A7E11}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6E9F1B5A-0E2A-4F5C-9F84-3D5C6E1A7E11}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8B3D7F44-1C60-4FAE-B7E8-2C93DB8A0D12}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8B3D7F44-1C60-4FAE-B7E8-2C93DB8A0D12}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8B3D7F44-1C60-4FAE-B7E8-2C93DB8A0D12}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8B3D7F44-1C60-4FAE-B7E8-2C93DB8A0D12}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

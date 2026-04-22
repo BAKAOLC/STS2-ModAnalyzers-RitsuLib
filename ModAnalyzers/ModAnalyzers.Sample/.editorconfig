@@ -1,0 +1,8 @@
+root = true
+
+[*.cs]
+# 示例工程故意包含违反规则的代码，便于在 IDE 中查看各条诊断；此处降低严重级别，避免 `dotnet build` 失败。
+dotnet_diagnostic.RLA001.severity = warning
+dotnet_diagnostic.RLA002.severity = warning
+dotnet_diagnostic.RLA003.severity = warning
+dotnet_diagnostic.RLA004.severity = warning

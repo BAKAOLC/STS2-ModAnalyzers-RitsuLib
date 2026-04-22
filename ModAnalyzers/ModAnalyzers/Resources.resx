@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="RLA001Title" xml:space="preserve">
+        <value>Symbol missing localization</value>
+    </data>
+    <data name="RLA001Description" xml:space="preserve">
+        <value>RitsuLib content types must have defined localization entries under the mod's fixed public entry id.</value>
+    </data>
+    <data name="RLA001MessageFormat" xml:space="preserve">
+        <value>Localization {0} not found for symbol '{1}'</value>
+    </data>
+    <data name="RLA001CodeFixTitle" xml:space="preserve">
+        <value>Write missing keys to localization/eng/{0}</value>
+    </data>
+    <data name="RLA001CodeFixCommentTitle" xml:space="preserve">
+        <value>Insert JSON snippet as comment (no localization/eng/{0} in project)</value>
+    </data>
+    <data name="RLA002Title" xml:space="preserve">
+        <value>Missing mod_manifest.json or localization files</value>
+    </data>
+    <data name="RLA002Description" xml:space="preserve">
+        <value>mod_manifest.json and localization JSON files must be added as AdditionalFiles so the analyzer can resolve the mod id and verify keys.</value>
+    </data>
+    <data name="RLA003Title" xml:space="preserve">
+        <value>Content model should extend a RitsuLib Mod*Template</value>
+    </data>
+    <data name="RLA003Description" xml:space="preserve">
+        <value>RitsuLib expects concrete content models to inherit its Mod*Template scaffolding so shared helpers (asset profiles, keyword registration patterns, and other library conveniences) line up with how STS2-RitsuLib patches ModelDb and registers content.</value>
+    </data>
+    <data name="RLA003MessageFormat" xml:space="preserve">
+        <value>Model should inherit {0} (the RitsuLib scaffolding template) instead of extending the base {1} directly</value>
+    </data>
+    <data name="RLA004Title" xml:space="preserve">
+        <value>Content model requires a registration</value>
+    </data>
+    <data name="RLA004Description" xml:space="preserve">
+        <value>Content models must be registered with ModContentRegistry, either declaratively via a [Register...] auto-registration attribute or programmatically via ModContentRegistry.For(modId).RegisterXxx().</value>
+    </data>
+    <data name="RLA004MessageFormat" xml:space="preserve">
+        <value>Model {0} is not tagged with any RitsuLib [Register*] auto-registration attribute</value>
+    </data>
+    <data name="RLA004CodeFixTitle" xml:space="preserve">
+        <value>Add Register Attribute</value>
+    </data>
+</root>

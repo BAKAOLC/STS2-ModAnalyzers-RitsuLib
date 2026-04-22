@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <!--
+            The sample project intentionally does not reference the real RitsuLib or Slay the Spire 2
+            assemblies. Instead, the `_Stubs/` folder declares minimal shapes of the types the
+            analyzer inspects so that every RLA diagnostic can fire on a real C# compile in CI.
+        -->
+        <TargetFramework>netstandard2.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <LangVersion>latest</LangVersion>
+        <IsPackable>false</IsPackable>
+
+        <!-- Allow the sample to compile even when analyzer diagnostics (expected) are present. -->
+        <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\ModAnalyzers\ModAnalyzers.csproj"
+                          OutputItemType="Analyzer" ReferenceOutputAssembly="false"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <AdditionalFiles Include="mod_manifest.json"/>
+        <AdditionalFiles Include="localization\eng\*.json"/>
+    </ItemGroup>
+
+</Project>

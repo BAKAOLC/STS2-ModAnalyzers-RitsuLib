@@ -1,0 +1,45 @@
+# Build
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]uild/
+
+# Visual Studio / MSBuild
+.vs/
+*.user
+*.userosscache
+*.suo
+*.sln.docstates
+*.userprefs
+[Tt]est[Rr]esult*/
+*.VisualState.xml
+[Dd]ebugPS/
+[Rr]eleasePS/
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# NuGet (local restore / pack artifacts outside typical bin/obj if any)
+*.nupkg
+*.snupkg
+**/packages/
+project.lock.json
+project.fragment.lock.json
+
+# macOS / Windows junk
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Analyzer design-time (if ResXFileCodeGenerator is re-enabled)
+Resources.Designer.cs

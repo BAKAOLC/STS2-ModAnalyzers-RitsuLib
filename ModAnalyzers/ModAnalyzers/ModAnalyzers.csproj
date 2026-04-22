@@ -1,0 +1,100 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <AssemblyName>Sts2RitsuLibModAnalyzers</AssemblyName>
+        <RootNamespace>STS2RitsuLib.ModAnalyzers</RootNamespace>
+        <TargetFramework>netstandard2.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <LangVersion>13.0</LangVersion>
+
+        <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+        <IsRoslynComponent>true</IsRoslynComponent>
+
+        <!--
+            RS1038: we intentionally ship analyzer + codefix together; Workspaces is required for the codefix.
+            RS2008: analyzer release tracking is not needed for this pre-1.0 project.
+            RS1032: some message formats intentionally span multiple sentences with periods.
+            CS0162: LoggingDiagnostic toggles via a build-time constant.
+            NU5128: analyzer nupkg intentionally has no lib/ or ref/ assets.
+        -->
+        <NoWarn>$(NoWarn);RS1038;RS2008;RS1032;CS0162;NU5128</NoWarn>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <!-- NuGet Package Configuration -->
+        <IsPackable>true</IsPackable>
+        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+        <PackageId>STS2.ModAnalyzers.RitsuLib</PackageId>
+        <PackageVersion>0.1.0</PackageVersion>
+        <Authors>OLC</Authors>
+        <Description>Analyzers to help with the creation of Slay the Spire 2 mods built on top of STS2-RitsuLib.</Description>
+        <PackageReleaseNotes>Initial release. Mirrors StS2ModAnalyzers but targets the RitsuLib scaffolding instead of the BaseLib abstracts.</PackageReleaseNotes>
+        <PackageTags>sts2;ritsulib;analyzer;c#</PackageTags>
+
+        <RepositoryUrl>https://github.com/BAKAOLC/STS2-ModAnalyzers-RitsuLib</RepositoryUrl>
+        <PackageProjectUrl>https://github.com/BAKAOLC/STS2-ModAnalyzers-RitsuLib</PackageProjectUrl>
+
+        <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+        <!-- Prevent the analyzer from being added as a lib reference -->
+        <IncludeBuildOutput>false</IncludeBuildOutput>
+        <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <DevelopmentDependency>true</DevelopmentDependency>
+        <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Include="README.md" Pack="true" PackagePath=""/>
+    </ItemGroup>
+
+    <!-- Bundle the analyzer DLL and its System.Text.Json closure directly from the NuGet cache. -->
+    <ItemGroup>
+        <None Update="tools\*.ps1" CopyToOutputDirectory="Always" Pack="true" PackagePath="tools"/>
+        <None Include="$(OutputPath)\$(AssemblyName).dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false"/>
+        <None Include="$(PkgSystem_Text_Json)\lib\netstandard2.0\System.Text.Json.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false"/>
+        <None Include="$(PkgSystem_Text_Encodings_Web)\lib\netstandard2.0\System.Text.Encodings.Web.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false"/>
+        <None Include="$(PkgSystem_Memory)\lib\netstandard2.0\System.Memory.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false"/>
+        <None Include="$(PkgSystem_Buffers)\lib\netstandard2.0\System.Buffers.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false"/>
+        <None Include="$(PkgSystem_Numerics_Vectors)\lib\netstandard2.0\System.Numerics.Vectors.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false"/>
+        <None Include="$(PkgSystem_Runtime_CompilerServices_Unsafe)\lib\netstandard2.0\System.Runtime.CompilerServices.Unsafe.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false"/>
+        <None Include="$(PkgSystem_Threading_Tasks_Extensions)\lib\netstandard2.0\System.Threading.Tasks.Extensions.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false"/>
+        <None Include="$(PkgMicrosoft_Bcl_AsyncInterfaces)\lib\netstandard2.0\Microsoft.Bcl.AsyncInterfaces.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" Version="3.11.0">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.14.0"/>
+        <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="4.14.0"/>
+        <!-- Use C# native System.Text.Json for parsing mod_manifest.json and localization json files. -->
+        <PackageReference Include="System.Text.Json" Version="8.0.5" GeneratePathProperty="true" PrivateAssets="all"/>
+        <PackageReference Include="System.Text.Encodings.Web" Version="8.0.0" GeneratePathProperty="true" PrivateAssets="all"/>
+        <PackageReference Include="System.Memory" Version="4.5.5" GeneratePathProperty="true" PrivateAssets="all"/>
+        <PackageReference Include="System.Buffers" Version="4.5.1" GeneratePathProperty="true" PrivateAssets="all"/>
+        <PackageReference Include="System.Numerics.Vectors" Version="4.5.0" GeneratePathProperty="true" PrivateAssets="all"/>
+        <PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="6.0.0" GeneratePathProperty="true" PrivateAssets="all"/>
+        <PackageReference Include="System.Threading.Tasks.Extensions" Version="4.5.4" GeneratePathProperty="true" PrivateAssets="all"/>
+        <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="9.0.0" GeneratePathProperty="true" PrivateAssets="all"/>
+    </ItemGroup>
+
+    <!-- Surface System.Text.Json's compile reference so analyzer source can call into it. -->
+    <PropertyGroup>
+        <GetTargetPathDependsOn>$(GetTargetPathDependsOn);GetDependencyTargetPaths</GetTargetPathDependsOn>
+    </PropertyGroup>
+
+    <Target Name="GetDependencyTargetPaths">
+        <ItemGroup>
+            <TargetPathWithTargetPlatformMoniker Include="$(PkgSystem_Text_Json)\lib\netstandard2.0\System.Text.Json.dll" IncludeRuntimeDependency="false"/>
+        </ItemGroup>
+    </Target>
+
+    <ItemGroup>
+        <EmbeddedResource Update="Resources.resx" LogicalName="STS2RitsuLib.ModAnalyzers.Resources.resources"/>
+        <!-- Satellite strings for zh-Hans IDE / dotnet CLI UI culture -->
+        <EmbeddedResource Update="Resources.zh-Hans.resx"
+                          LogicalName="STS2RitsuLib.ModAnalyzers.Resources.zh-Hans.resources"/>
+    </ItemGroup>
+
+</Project>

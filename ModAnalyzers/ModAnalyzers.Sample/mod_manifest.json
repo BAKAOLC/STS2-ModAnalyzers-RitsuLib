@@ -1,0 +1,14 @@
+{
+  "id": "STS2_Sample",
+  "pck_name": "STS2_Sample",
+  "name": "ModAnalyzers Sample",
+  "author": "sample",
+  "description": "Fixture project exercising every STS2.ModAnalyzers.RitsuLib diagnostic.",
+  "version": "0.0.1",
+  "has_pck": false,
+  "has_dll": true,
+  "affects_gameplay": false,
+  "dependencies": [
+    "STS2-RitsuLib"
+  ]
+}
