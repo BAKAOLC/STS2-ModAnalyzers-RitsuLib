@@ -1,5 +1,10 @@
 # STS2-ModAnalyzers-RitsuLib
 
+> [!WARNING]
+> This repository is archived and no longer maintained.
+> I don't have the bandwidth to continue maintaining this analyzer.
+> Please use [alkaid616/STS2RitsuLibModAnalyzers](https://github.com/alkaid616/STS2RitsuLibModAnalyzers) instead.
+
 Roslyn analyzers for Slay the Spire 2 mods using [STS2-RitsuLib](https://github.com/BAKAOLC/STS2-RitsuLib). Complements [StS2ModAnalyzers](https://github.com/Alchyr/StS2ModAnalyzers) (BaseLib); both packages can be referenced together.
 
 Satellite strings: `Resources.zh-Hans.resx` (embedded) for zh-Hans UI culture.
